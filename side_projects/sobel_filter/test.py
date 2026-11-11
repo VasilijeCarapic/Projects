@@ -46,8 +46,8 @@ def convolve3x3(img, r, K):
     up = img[:-2*r,:-2*r ] * K[0, 0] + img[:-2*r, r : -r] * K[0, 1] + img[:-2*r, 2*r:] * K[0, 2]
     middle = img[r:-r,:-2*r] * K[1, 0] + img[r:-r, r : -r] * K[1, 1] + img[r:-r, 2*r:] * K[1, 2]
     low = img[2*r: , :-2*r] * K[2, 0] + img[2*r: , r : -r] * K[2, 1] + img[2*r:, 2*r:] * K[2, 2]
-    Ix = up + middle + low
-    return Ix
+    I = up + middle + low
+    return I
 
 
 
