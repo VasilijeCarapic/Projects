@@ -42,23 +42,18 @@ def ret_Gy():
 def ret_Gx(): 
     return np.transpose(ret_Gy())
 
-def ret_Ix(img, r, Gx): 
-    up = img[:-2*r,:-2*r ] * Gx[0, 0] + img[:-2*r, r : -r] * Gx[0, 1] + img[:-2*r, 2*r:] * Gx[0, 2]
-    middle = img[r:-r,:-2*r] * Gx[1, 0] + img[r:-r, r : -r] * Gx[1, 1] + img[r:-r, 2*r:] * Gx[1, 2]
-    low = img[2*r: , :-2*r] * Gx[2, 0] + img[2*r: , r : -r] * Gx[2, 1] + img[2*r:, 2*r:] * Gx[2, 2]
+def convolve3x3(img, r, K): 
+    up = img[:-2*r,:-2*r ] * K[0, 0] + img[:-2*r, r : -r] * K[0, 1] + img[:-2*r, 2*r:] * K[0, 2]
+    middle = img[r:-r,:-2*r] * K[1, 0] + img[r:-r, r : -r] * K[1, 1] + img[r:-r, 2*r:] * K[1, 2]
+    low = img[2*r: , :-2*r] * K[2, 0] + img[2*r: , r : -r] * K[2, 1] + img[2*r:, 2*r:] * K[2, 2]
     Ix = up + middle + low
     return Ix
 
-def ret_Iy(img, r, Gy):
-    up = img[:-2*r,:-2*r ] * Gy[0, 0] + img[:-2*r, r : -r] * Gy[0, 1] + img[:-2*r, 2*r:] * Gy[0, 2]
-    middle = img[r:-r,:-2*r] * Gy[1, 0] + img[r:-r, r : -r] * Gy[1, 1] + img[r:-r, 2*r:] * Gy[1, 2]
-    low = img[2*r: , :-2*r] * Gy[2, 0] + img[2*r: , r : -r] * Gy[2, 1] + img[2*r:, 2*r:] * Gy[2, 2]
-    Iy = up + middle + low
-    return Iy
+
 
 def ret_G(img, r, Gx, Gy):
-    Ix = ret_Ix(img, r, Gx)
-    Iy = ret_Iy(img, r, Gy)
+    Ix = convolve3x3(img, r, Gx)
+    Iy = convolve3x3(img, r, Gy)
     G = np.sqrt(Ix ** 2 + Iy ** 2)
     return G
 
